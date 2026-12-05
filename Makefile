@@ -17,7 +17,7 @@ $(IMG): $(BOOT)
 	mcopy -i $@ $(BOOT) ::EFI/BOOT/BOOTX64.EFI
 
 bootloader: $(BOOT)
-$(BOOT):
+$(BOOT): $(wildcard src/boot/*.c) $(shell find src/boot/vendor/uefi-headers/Include -type f)
 	$(MAKE) -C src/boot/ BUILD_DIR=$(abspath $(BUILD_DIR))
 
 clean: 
