@@ -7,6 +7,7 @@ First of all, you will need a Linux Distro (you can use WSL for windows or homeb
 All dependencies are listed below:
  - make
  - gcc
+ - nasm
  - binutils (for `ld`)
  - mtools (for `mmd` and `mcopy`)
  - dosfstools (for `mkfs.fat`)
