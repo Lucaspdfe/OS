@@ -1,25 +1,45 @@
 ; src/kernel/entry.asm
 
-bits 64
-org 0x100000
+section .entry
+
+global _start
+
+extern __bss_start
+extern __bss_end
+
+extern main
 
 _start:
     cli
+    cld
 
-    call clear_white
+    ; setup stack
+    lea rsp, [rel stack_top]
+    xor rbp, rbp
+
+    ; save BOOT_INFO pointer
+    mov r12, rdi
+
+    ; clear bss
+    mov rdi, __bss_start        ; rdi = __bss_start
+    mov rcx, __bss_end
+    sub rcx, rdi                ; rcx = __bss_end - __bss_start
+    xor eax, eax                ; al = 0
+    cld
+    rep stosb
+
+    ; restore BOOT_INFO pointer
+    mov rdi, r12
+
+    ; jump to C kernel
+    call main
 
 .halt:
     hlt
     jmp .halt
 
-clear_white:
-    mov rcx, [rdi + 40]     ; FrameBufferSize
-    mov rdi, [rdi + 32]     ; FrameBufferBase
+section .stack nobits alloc noexec write align=16
 
-    shr rcx, 2              ; Convert bytes to 32-bit pixels
-    mov eax, 0x00FFFFFF     ; White pixel
-
-    cld                     ; Increment RDI after each write
-    rep stosd               ; Fill the entire framebuffer
-
-    ret
+stack_bottom:
+    resb 16 * 1024
+stack_top:
