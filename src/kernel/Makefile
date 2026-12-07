@@ -1,4 +1,3 @@
-
 # src/kernel/Makefile
 
 BUILD_DIR ?= build

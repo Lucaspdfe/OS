@@ -1,3 +1,5 @@
+/* src/kernel/linker.ld */
+
 ENTRY(_start)
 OUTPUT_FORMAT("binary")
 phys = 0x00100000;

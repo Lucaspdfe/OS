@@ -1,3 +1,5 @@
+// src/kernel/main.c
+
 #include <stdint.h>
 #include "boot.h"
 
