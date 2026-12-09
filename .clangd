@@ -20,7 +20,6 @@ CompileFlags:
   Add:
     - -fno-pic
     - -fshort-wchar
-    - -mabi=ms
     - -Isrc/boot/vendor/uefi-headers/Include
 
 ---
