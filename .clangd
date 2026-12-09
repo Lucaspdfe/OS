@@ -1,0 +1,33 @@
+# clangd configuration for the OS project.
+# Keep these flags aligned with src/boot/Makefile and src/kernel/Makefile.
+
+CompileFlags:
+  Compiler: gcc
+  Add:
+    - -m64
+    - -ffreestanding
+    - -fno-stack-protector
+    - -mno-red-zone
+    - -Wall
+    - -Wextra
+    - -Werror
+
+---
+If:
+  PathMatch: src/boot/.*
+
+CompileFlags:
+  Add:
+    - -fno-pic
+    - -fshort-wchar
+    - -mabi=ms
+    - -Isrc/boot/vendor/uefi-headers/Include
+
+---
+If:
+  PathMatch: src/kernel/.*
+
+CompileFlags:
+  Add:
+    - -fno-pie
+    - -Isrc/kernel
