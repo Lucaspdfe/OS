@@ -2,37 +2,19 @@
 
 #include <stdint.h>
 #include "boot.h"
-#include "vga.h"
-
-static void print_dec(uint64_t value) {
-    char buffer[21];
-    int i = 0;
-
-    if (value == 0) {
-        puts("0");
-        return;
-    }
-
-    while (value > 0) {
-        buffer[i++] = '0' + (value % 10);
-        value /= 10;
-    }
-
-    while (i > 0) {
-        putc(buffer[--i]);
-    }
-}
+#include "stdio.h"
 
 void main(BOOT_INFO* info) {
     vga_init(&info->framebuffer);
     clear_screen(0x00000000);
 
-    puts("UEFI Memory Map\n");
-    puts("==============================\n\n");
+    printf("Hello, world!\n\n");
 
-    puts("Entries: ");
-    print_dec(info->MemoryMapSize / info->DescriptorSize);
-    puts("\n");
+    printf("UEFI Memory Map\n");
+    printf("==============================\n\n");
+
+    printf("Entries: ");
+    printf("%lu\n", info->MemoryMapSize / info->DescriptorSize);
 
     uint8_t* map = (uint8_t*)info->MemoryMap;
 
@@ -49,13 +31,11 @@ void main(BOOT_INFO* info) {
         }
     }
 
-    puts("Total conventional memory: ");
-    print_dec(total_conventional_entries);
-    puts(" entries, ");
-    print_dec(total_pages);
-    puts(" pages, ");
-    print_dec(total_pages * 4096);
-    puts(" bytes (");
-    print_dec(total_pages / 256);
-    puts(" MiB)\n");
+    printf(
+        "Total conventional memory: %lu entries, %lu pages, %lu bytes (%lu MiB)\n",
+        total_conventional_entries,
+        total_pages,
+        total_pages * 4096,
+        total_pages / 256
+    );
 }

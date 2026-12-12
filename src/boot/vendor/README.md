@@ -8,7 +8,7 @@ The code contained here is maintained by its respective authors and is included 
 
 | Directory | Source | Description |
 |---|---|---|
-| `uefi-headers/` | [kiznit/uefi-headers](https://github.com/kiznit/uefi-headers) | UEFI headers and definitions used by the bootloader. |
+| `uefi-headers/` | [kiznit/uefi-headers](https://github.com/kiznit/uefi-headers) | UEFI headers |
 
 ## Licensing
 
