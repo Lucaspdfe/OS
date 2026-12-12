@@ -1,2 +1,3 @@
 build/
 OVMF_VARS.fd
+OVMF_VARS.4m.fd

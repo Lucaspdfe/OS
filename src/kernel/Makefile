@@ -7,7 +7,7 @@ ASFLAGS = -f elf64
 
 CC = gcc
 CFLAGS = -m64 -g -ffreestanding -nostdlib -I. -Werror \
-         -fno-pie -fno-stack-protector -mno-red-zone
+         -fno-pie -fno-stack-protector -mno-red-zone -std=c99
 
 LD = ld
 LDFLAGS = -T linker.ld -nostdlib

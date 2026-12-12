@@ -8,6 +8,8 @@ SECTIONS
 {
     . = phys;
 
+    __start = .;
+
     .entry  : { __entry_start = .; *(.entry) }
 
     .text   : { __text_start = .; *(.text*) }
