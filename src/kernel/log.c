@@ -2,13 +2,8 @@
 
 #include "log.h"
 #include "stdio.h"
-#include "vga.h"
-#include "com.h"
-/*
-    com.h defines:
-        void com_putc(char c);
-        void com_puts(const char* s);
-*/
+#include "arch/x64/vga.h"
+#include "arch/x64/com.h"
 #include <stdarg.h>
 
 static const char *log_level_names[] = {
@@ -27,8 +22,8 @@ static uint32_t log_level_color[] = {
 
 static const char* log_level_color_com[] = {
     [LOG_LOG]        = "\033[2;37m",
-    [LOG_INFO]         = "\033[37m",
-    [LOG_WARN]         = "\033[1;33m",
+    [LOG_INFO]       = "\033[37m",
+    [LOG_WARN]       = "\033[1;33m",
     [LOG_ERR]        = "\033[1;31m"
 };
 
@@ -63,8 +58,9 @@ void klog_print(const char* module, log_level_t level, const char* format, ...) 
 
     // actually print the contents
     puts_color(buffer, log_level_color[level]);
+    putc('\n');
 
     com_puts(log_level_color_com[level]);
     com_puts(buffer);
-    com_puts("\033[0m");
+    com_puts("\033[0m\n");
 }

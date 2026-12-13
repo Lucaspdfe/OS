@@ -2,7 +2,7 @@
 
 #include "vga.h"
 #include "boot.h"
-#include "font.h"
+#include <util/font.h>
 
 Framebuffer* framebuffer;
 

@@ -32,5 +32,4 @@ CompileFlags:
   Add:
     - -fno-pie
     - -Isrc/kernel
-    - -Isrc/kernel/vendor/printf
     - -std=c99

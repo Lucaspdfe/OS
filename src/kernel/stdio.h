@@ -1,6 +1,6 @@
 #pragma once
-#include "vga.h"
+#include "arch/x64/vga.h"
 
 #define _putchar putc
 
-#include "vendor/printf/printf.h"
+#include "util/vendor/printf/printf.h"

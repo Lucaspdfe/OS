@@ -1,24 +1,24 @@
 // src/kernel/main.c
 
 #include <stdint.h>
-#include "boot.h"
-#include "stdio.h"
+#include "arch/x64/boot.h"
+#include "arch/x64/vga.h"
 #include "log.h"
-#include "com.h"
+#include "arch/x64/com.h"
 
 void main(BOOT_INFO* info) {
     vga_init(&info->framebuffer);
     com_init();
     clear_screen(0x00000000);
 
-    klog("Hello, world!\n");
-    kinfo("Hello, world!\n");
-    kwarn("Hello, world!\n");
-    kerror("Hello, world!\n");
+    klog("Hello, world!");
+    kinfo("Hello, world!");
+    kwarn("Hello, world!");
+    kerror("Hello, world!");
 
-    klog("UEFI Memory Map\n");
+    klog("UEFI Memory Map");
 
-    klog("Entries: %lu\n", info->MemoryMapSize / info->DescriptorSize);
+    klog("Entries: %lu", info->MemoryMapSize / info->DescriptorSize);
 
     uint8_t* map = (uint8_t*)info->MemoryMap;
 
@@ -35,7 +35,7 @@ void main(BOOT_INFO* info) {
         }
     }
 
-    klog("Total conventional memory: %lu entries, %lu pages, %lu bytes (%lu MiB)\n",
+    klog("Total conventional memory: %lu entries, %lu pages, %lu bytes (%lu MiB)",
         total_conventional_entries,
         total_pages,
         total_pages * 4096,
