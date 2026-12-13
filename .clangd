@@ -4,6 +4,8 @@
 CompileFlags:
   Compiler: gcc
   Add:
+    - -x
+    - c
     - -m64
     - -ffreestanding
     - -fno-stack-protector

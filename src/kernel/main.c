@@ -3,18 +3,22 @@
 #include <stdint.h>
 #include "boot.h"
 #include "stdio.h"
+#include "log.h"
+#include "com.h"
 
 void main(BOOT_INFO* info) {
     vga_init(&info->framebuffer);
+    com_init();
     clear_screen(0x00000000);
 
-    printf("Hello, world!\n\n");
+    klog("Hello, world!\n");
+    kinfo("Hello, world!\n");
+    kwarn("Hello, world!\n");
+    kerror("Hello, world!\n");
 
-    printf("UEFI Memory Map\n");
-    printf("==============================\n\n");
+    klog("UEFI Memory Map\n");
 
-    printf("Entries: ");
-    printf("%lu\n", info->MemoryMapSize / info->DescriptorSize);
+    klog("Entries: %lu\n", info->MemoryMapSize / info->DescriptorSize);
 
     uint8_t* map = (uint8_t*)info->MemoryMap;
 
@@ -31,8 +35,7 @@ void main(BOOT_INFO* info) {
         }
     }
 
-    printf(
-        "Total conventional memory: %lu entries, %lu pages, %lu bytes (%lu MiB)\n",
+    klog("Total conventional memory: %lu entries, %lu pages, %lu bytes (%lu MiB)\n",
         total_conventional_entries,
         total_pages,
         total_pages * 4096,

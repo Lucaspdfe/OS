@@ -84,7 +84,7 @@ void scroll_screen(void) {
     }
 }
 
-void putc(char c) {
+void putc_color(char c, uint32_t color) {
     if (c == '\n') {
         fbx = 0;
         fby++;
@@ -93,7 +93,7 @@ void putc(char c) {
             fbx * FONT_WIDTH,
             fby * FONT_HEIGHT,
             c,
-            0xFFFFFFFF
+            color
         );
 
         fbx++;
@@ -108,6 +108,16 @@ void putc(char c) {
         scroll_screen();
         fby = fby_max - 1;
     }
+}
+
+void puts_color(const char* s, uint32_t color) {
+    while (*s) {
+        putc_color(*s++, color);
+    }
+}
+
+void putc(char c) {
+    putc_color(c, 0x00FFFFFF);
 }
 
 void puts(const char* s) {
